@@ -1,0 +1,34 @@
+{
+  "name": "ai-landing-builder",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "frontend",
+    "backend",
+    "packages/contracts"
+  ],
+  "scripts": {
+    "dev": "npm-run-all --parallel dev:backend dev:frontend",
+    "dev:frontend": "npm --workspace frontend run dev",
+    "dev:backend": "npm --workspace backend run dev",
+    "build": "npm-run-all build:contracts build:backend build:frontend",
+    "build:contracts": "npm --workspace @ai-landing-builder/contracts run build",
+    "build:frontend": "npm --workspace frontend run build",
+    "build:backend": "npm --workspace backend run build",
+    "test": "npm-run-all build:contracts test:backend test:frontend",
+    "test:frontend": "npm --workspace frontend run test",
+    "test:backend": "npm --workspace backend run test",
+    "test:e2e": "playwright test",
+    "lint": "npm-run-all build:contracts lint:backend lint:frontend",
+    "lint:frontend": "npm --workspace frontend run lint",
+    "lint:backend": "npm --workspace backend run lint",
+    "format": "prettier --write .",
+    "postinstall": "npm --workspace @ai-landing-builder/contracts run build"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.51.1",
+    "eslint": "^8.57.1",
+    "npm-run-all": "^4.1.5",
+    "prettier": "^3.4.2"
+  }
+}

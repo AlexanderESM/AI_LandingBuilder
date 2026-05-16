@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color: #161417;
+  background: #f6f0e8;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(215, 100, 43, 0.14), transparent 34%),
+    linear-gradient(135deg, #f9f3ec 0%, #f0e7dc 48%, #efe4d8 100%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+textarea,
+button {
+  font: inherit;
+}
